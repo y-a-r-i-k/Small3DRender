@@ -4,12 +4,12 @@
 #include <iosfwd>
 
 struct Color {
-  std::int8_t r = 0;
-  std::int8_t g = 0;
-  std::int8_t b = 0;
-  std::int8_t a = 255;
+  std::uint8_t r = 0;
+  std::uint8_t g = 0;
+  std::uint8_t b = 0;
+  std::uint8_t a = 255;
 
-  bool operator== (const Color& other) const = default; 
+  bool operator==(const Color& other) const = default;
 };
 
 inline constexpr Color cBlack = {0, 0, 0, 255};
