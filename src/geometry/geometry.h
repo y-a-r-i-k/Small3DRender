@@ -1,0 +1,133 @@
+#pragma once
+
+#include <cassert>
+#include <cmath>
+#include <ostream>
+
+template <int N>
+struct Vec {
+  double data[N] = {};
+
+  double& operator[](int i) { assert(i >= 0 && i < N); return data[i]; }
+  double operator[](int i) const { assert(i >= 0 && i < N); return data[i]; }
+};
+
+template <>
+struct Vec<2> {
+  double x = 0, y = 0;
+
+  double& operator[](int i) { assert(i >= 0 && i < 2); return i ? y : x; }
+  double operator[](int i) const { assert(i >= 0 && i < 2); return i ? y : x; }
+};
+
+template <>
+struct Vec<3> {
+  double x = 0, y = 0, z = 0;
+
+  double& operator[](int i) { assert(i >= 0 && i < 3); return i ? (i == 1 ? y : z) : x; }
+  double operator[](int i) const { assert(i >= 0 && i < 3); return i ? (i == 1 ? y : z) : x; }
+};
+
+template <>
+struct Vec<4> {
+  double x = 0, y = 0, z = 0, w = 0;
+
+  double& operator[](int i) {
+    assert(i >= 0 && i < 4);
+    double result_;
+    if (i == 0) result_ = x;
+    else if (i == 1) result_ = y;
+    else if (i == 2) result_ = z;
+    else result_ = w;
+    return result_;
+  }
+  
+  double operator[](int i) const {
+    assert(i >= 0 && i < 4);
+    double result_;
+    if (i == 0) result_ = x;
+    else if (i == 1) result_ = y;
+    else if (i == 2) result_ = z;
+    else result_ = w;
+    return result_;  
+  }
+};
+
+using Vec2 = Vec<2>;
+using Vec3 = Vec<3>;
+using Vec4 = Vec<4>;
+
+template <int N>
+Vec<N> operator+(Vec<N> a, const Vec<N>& b) {
+  for (int i = 0; i < N; ++i) 
+    a[i] += b[i];
+  return a;
+}
+
+template <int N>
+Vec<N> operator-(Vec<N> a, const Vec<N>& b) {
+  for (int i = 0; i < N; ++i)
+    a[i] -= b[i];
+  return a;
+}
+
+template <int N>
+Vec<N> operator-(Vec<N> a) {
+  for (int i = 0; i < N; ++i) 
+    a[i] = -a[i];
+  return a;
+}
+
+template <int N>
+Vec<N> operator*(Vec<N> a, double k) {
+  for (int i = 0; i < N; ++i) 
+    a[i] *= k;
+  return a;
+}
+
+template <int N>
+Vec<N> operator*(double k, const Vec<N>& a) {
+  return a * k;
+}
+
+template <int N>
+Vec<N> operator/(Vec<N> a, double k) {
+  for (int i = 0; i < N; ++i) 
+    a[i] /= k;
+  return a;
+}
+
+template <int N>
+double dot(const Vec<N>& a, const Vec<N>& b) {
+  double s = 0;
+  for (int i = 0; i < N; ++i) 
+    s += a[i] * b[i];
+  return s;
+}
+
+template <int N>
+double norm(const Vec<N>& a) {
+  return std::sqrt(dot(a, a));
+}
+
+// нулевой вектор не нормируем, чтобы не получить NaN
+template <int N>
+Vec<N> normalized(const Vec<N>& a) {
+  double n = norm(a);
+  return n > 0 ? a / n : a;
+}
+
+inline Vec3 cross(const Vec3& a, const Vec3& b) {
+  return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
+}
+
+inline double cross(const Vec2& a, const Vec2& b) {
+  return a.x * b.y - a.y * b.x;
+}
+
+template <int N>
+std::ostream& operator<<(std::ostream& os, const Vec<N>& v) {
+  os << '(';
+  for (int i = 0; i < N; ++i) os << (i ? ", " : "") << v[i];
+  return os << ')';
+}
