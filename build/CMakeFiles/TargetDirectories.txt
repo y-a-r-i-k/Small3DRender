@@ -1,0 +1,3 @@
+/home/yarik/Small3DRender/build/CMakeFiles/Small3DRender.dir
+/home/yarik/Small3DRender/build/CMakeFiles/edit_cache.dir
+/home/yarik/Small3DRender/build/CMakeFiles/rebuild_cache.dir
