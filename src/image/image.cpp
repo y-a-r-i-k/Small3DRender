@@ -73,6 +73,7 @@ bool Image::write_tga(const std::string& path) const {
     return false;
   }
 
+  
   // Заголовок, ровно 18 байт
   write_u8(out, 0);   // длина ID: подписи нет
   write_u8(out, 0);   // палитры нет
