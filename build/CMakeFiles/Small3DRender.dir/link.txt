@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/Small3DRender.dir/link.d CMakeFiles/Small3DRender.dir/src/main.cpp.o CMakeFiles/Small3DRender.dir/src/image/image.cpp.o -o Small3DRender
