@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(Small3DRender
     src/main.cpp
     src/image/image.cpp
+    src/render/line.cpp
 )
 
 target_include_directories(Small3DRender PRIVATE

@@ -34,12 +34,10 @@ struct Vec<4> {
 
   double& operator[](int i) {
     assert(i >= 0 && i < 4);
-    double result_;
-    if (i == 0) result_ = x;
-    else if (i == 1) result_ = y;
-    else if (i == 2) result_ = z;
-    else result_ = w;
-    return result_;
+    if (i == 0) return x;
+    else if (i == 1) return y;
+    else if (i == 2) return z;
+    else return w;
   }
   
   double operator[](int i) const {

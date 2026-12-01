@@ -1,4 +1,5 @@
 #include "image/image.h"
+#include "render/line.h"
 
 #include <iostream>
 #include <string>
@@ -60,6 +61,18 @@ int main() {
   fill_square(frame, 10, 90, 5, cBlue);   // слева вверху
   check(frame.write_tga("squares.tga"), "write_tga(\"squares.tga\")");
   check(!frame.write_tga("nope/out.tga"), "write_tga to missing folder returns false");
+
+  Image img1(100, 100, cBlack);
+  line(10, 10, 90, 40, img1, cRed);
+  line(10, 10, 40, 90, img1, cGreen);
+  line(90, 90, 10, 50, img1, cBlue);
+  img1.write_tga("my_lines.tga");
+
+  Image triangle(100, 100, cWhite);
+  line(40, 50, 60, 50, triangle, cRed);
+  line(60, 50, 50, 40, triangle, cGreen);
+  line(50, 40, 40, 50, triangle, cBlue);
+  triangle.write_tga("triangle.tga");
 
   std::cout << (g_failed == 0 ? "All checks passed\n" : "Some checks FAILED\n");
   return g_failed == 0 ? 0 : 1;

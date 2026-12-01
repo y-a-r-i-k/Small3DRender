@@ -25,10 +25,10 @@ void line (int x0, int y0, int x1, int y1, Image& img, Color c) {
     if (steep) img.set(y, x, c);
     else img.set(x, y, c);
 
-    err += 2 * deltay;
-    if (err > deltax) {
+    error += 2 * deltay;
+    if (error > deltax) {
       y += ystep;
-      err -= 2 * deltax;
+      error -= 2 * deltax;
     }
   }
 }
