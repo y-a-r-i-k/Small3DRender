@@ -11,11 +11,8 @@ std::ostream& operator<<(std::ostream& os, const Color& c) {
   return os;
 }
 
-// Вспомогательные функции видны только в этом файле (безымянное пространство имён)
 namespace {
 
-// Записать младшие 8 бит v одним байтом.
-// put принимает char, поэтому приводим тип; значение байта не меняется.
 void write_u8(std::ofstream& out, unsigned v) {
   out.put(static_cast<char>(v & 0xFF));
 }
@@ -71,7 +68,6 @@ Color Image::get(int x, int y) const {
 void Image::clear(Color c) { std::fill(data_.begin(), data_.end(), c); }
 
 bool Image::write_tga(const std::string& path) const {
-  // Обязательно бинарный режим: иначе в Windows байт 0x0A превратится в 0x0D 0x0A
   std::ofstream out(path, std::ios::binary);
   if (!out) {
     return false;
