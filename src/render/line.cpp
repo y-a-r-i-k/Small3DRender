@@ -3,8 +3,11 @@
 #include <cstdlib>
 #include <utility>
 
-void line (int x0, int y0, int x1, int y1, Image& img, Color c) {
-  int steep = std::abs(y1 - y0) > std::abs(x1 - x0);
+void line(Point a, Point b, Image& img, Color c) {
+  int x0 = a.x, y0 = a.y;
+  int x1 = b.x, y1 = b.y;
+
+  bool steep = std::abs(y1 - y0) > std::abs(x1 - x0);
   if (steep) {
     std::swap(x0, y0);
     std::swap(x1, y1);

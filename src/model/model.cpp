@@ -1,7 +1,9 @@
 #include "model.h"
 
+#include <cassert>
 #include <fstream>
 #include <sstream>
+#include <stdexcept>
 
 namespace {
 
@@ -37,9 +39,13 @@ Corner parse_corner(const std::string& tok, int nv, int nvt, int nvn) {
   return c;
 }
 
-}
+}  // namespace
 
-Model::Model(const std::string& path) { load(path); }
+Model::Model(const std::string& path) {
+  if (!load(path)) {
+    throw std::runtime_error("Model: cannot open " + path);
+  }
+}
 
 bool Model::load(const std::string& path) {
   std::ifstream in(path);
@@ -103,16 +109,24 @@ int Model::nverts() const { return static_cast<int>(verts_.size()); }
 
 int Model::nfaces() const { return static_cast<int>(face_vert_.size() / 3); }
 
-Vec3 Model::vert(int i) const { return verts_[i]; }
+Vec3 Model::vert(int i) const {
+  assert(i >= 0 && i < nverts());
+  return verts_[i];
+}
 
-Vec3 Model::vert(int face, int nthvert) const { return verts_[face_vert_[face * 3 + nthvert]]; }
+Vec3 Model::vert(int face, int nthvert) const {
+  assert(face >= 0 && face < nfaces() && nthvert >= 0 && nthvert < 3);
+  return verts_[face_vert_[face * 3 + nthvert]];
+}
 
 Vec2 Model::uv(int face, int nthvert) const {
+  assert(face >= 0 && face < nfaces() && nthvert >= 0 && nthvert < 3);
   int i = face_uv_[face * 3 + nthvert];
   return i < 0 ? Vec2{} : uvs_[i];
 }
 
 Vec3 Model::normal(int face, int nthvert) const {
+  assert(face >= 0 && face < nfaces() && nthvert >= 0 && nthvert < 3);
   int i = face_norm_[face * 3 + nthvert];
   return i < 0 ? Vec3{} : norms_[i];
 }

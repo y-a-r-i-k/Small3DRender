@@ -1,7 +1,10 @@
+#include "geometry/geometry.h"
 #include "image/image.h"
+#include "model/model.h"
 #include "render/line.h"
 
 #include <iostream>
+#include <stdexcept>
 #include <string>
 
 namespace {
@@ -15,18 +18,19 @@ void check(bool ok, const std::string& what) {
   }
 }
 
-void fill_square(Image& img, int x0, int y0, int size, Color c) {
-  for (int y = y0; y < y0 + size; ++y) {
-    for (int x = x0; x < x0 + size; ++x) {
+// Квадрат size x size, corner — левый нижний угол
+void fill_square(Image& img, Point corner, int size, Color c) {
+  for (int y = corner.y; y < corner.y + size; ++y) {
+    for (int x = corner.x; x < corner.x + size; ++x) {
       img.set(x, y, c);
     }
   }
 }
 
-void draw_triangle(Image& img, int x0, int y0, int x1, int y1, int x2, int y2, Color c) {
-  line(x0, y0, x1, y1, img, c);
-  line(x1, y1, x2, y2, img, c);
-  line(x2, y2, x0, y0, img, c);
+void draw_triangle(Image& img, Point a, Point b, Point c, Color color) {
+  line(a, b, img, color);
+  line(b, c, img, color);
+  line(c, a, img, color);
 }
 
 } 
@@ -62,15 +66,31 @@ int main() {
 
   // --- Шаг 3: write_tga, тест «три квадрата» ---
   Image frame(100, 100, cBlack);
-  fill_square(frame, 10, 10, 5, cRed);    // слева внизу
-  fill_square(frame, 90, 10, 5, cGreen);  // справа внизу
-  fill_square(frame, 10, 90, 5, cBlue);   // слева вверху
+  fill_square(frame, {10, 10}, 5, cRed);    // слева внизу
+  fill_square(frame, {90, 10}, 5, cGreen);  // справа внизу
+  fill_square(frame, {10, 90}, 5, cBlue);   // слева вверху
   check(frame.write_tga("squares.tga"), "write_tga(\"squares.tga\")");
   check(!frame.write_tga("nope/out.tga"), "write_tga to missing folder returns false");
 
   Image triangle(100, 100, cWhite);
-  draw_triangle(triangle, 10, 10, 10, 90, 90, 10, cBlack);
+  draw_triangle(triangle, {10, 10}, {10, 90}, {90, 10}, cBlack);
   check(triangle.write_tga("triangle.tga"), "triangle.write_tga(\"triangle.tga\")");
+
+  // --- Point ---
+  check(Point{3, 4} == Point{3, 4} && !(Point{3, 4} == Point{4, 3}), "Point ==");
+
+  Image dot(10, 10);
+  line({5, 5}, {5, 5}, dot, cRed);  // отрезок из одной точки
+  check(dot.get(5, 5) == cRed, "line of zero length draws one pixel");
+
+  // --- Model ---
+  bool thrown = false;
+  try {
+    Model missing("no_such_file.obj");
+  } catch (const std::runtime_error&) {
+    thrown = true;
+  }
+  check(thrown, "Model(missing file) throws");
 
   std::cout << (g_failed == 0 ? "All checks passed\n" : "Some checks FAILED\n");
   return g_failed == 0 ? 0 : 1;

@@ -8,8 +8,10 @@
 class Model {
  public:
   Model() = default;
+  // Бросает std::runtime_error, если файл не открылся
   explicit Model(const std::string& path);
 
+  // Возвращает false, если файл не открылся (модель при этом не меняется)
   bool load(const std::string& path);
 
   int nverts() const;

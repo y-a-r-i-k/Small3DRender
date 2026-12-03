@@ -10,6 +10,7 @@ add_executable(Small3DRender
     src/main.cpp
     src/image/image.cpp
     src/render/line.cpp
+    src/model/model.cpp
 )
 
 target_include_directories(Small3DRender PRIVATE
