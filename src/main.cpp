@@ -3,10 +3,12 @@
 #include "model/model.h"
 #include "render/line.h"
 #include "render/triangle.h"
+#include "render/renderer.h"
 
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <cmath>
 
 namespace {
 
@@ -16,10 +18,20 @@ void draw_triangle(Image& img, Point a, Point b, Point c, Color color) {
   line(c, a, img, color);
 }
 
-Point to_screen(const Vec3& v, int width, int height) {                 
+Point to_point(const Vec3& v) {
+  return {static_cast<int>(v.x), static_cast<int>(v.y)};
+}
+
+Point to_screen2(const Vec3& v, int width, int height) {                 
   int x_screen = static_cast<int>((v.x + 1) * (width - 1) / 2 + 0.5);
   int y_screen = static_cast<int>((v.y + 1) * (height - 1) / 2 + 0.5);
   return {x_screen, y_screen};
+}
+
+Vec3 to_screen3(const Vec3& v, int width, int height) {
+  double x_screen = std::round((v.x + 1) * (width - 1) / 2);
+  double y_screen = std::round((v.y + 1) * (height - 1) / 2);
+  return {x_screen, y_screen, v.z};
 }
 
 void draw_wireframe(const std::string& model_path, const std::string& out_path) {
@@ -31,9 +43,9 @@ void draw_wireframe(const std::string& model_path, const std::string& out_path) 
 
   Image frame(width, height, cBlack);
   for (int f = 0; f < model.nfaces(); ++f) {
-    Point a = to_screen(model.vert(f, 0), width, height);
-    Point b = to_screen(model.vert(f, 1), width, height);
-    Point c = to_screen(model.vert(f, 2), width, height);
+    Point a = to_screen2(model.vert(f, 0), width, height);
+    Point b = to_screen2(model.vert(f, 1), width, height);
+    Point c = to_screen2(model.vert(f, 2), width, height);
 
     draw_triangle(frame, a, b, c, cWhite);
   }
@@ -53,9 +65,9 @@ void draw_flat(const std::string& model_path, const std::string& out_path) {
 
   Image frame(width, height, cBlack);
   for (int f = 0; f < model.nfaces(); ++f) {
-    Point a = to_screen(model.vert(f, 0), width, height);
-    Point b = to_screen(model.vert(f, 1), width, height);
-    Point c = to_screen(model.vert(f, 2), width, height);
+    Point a = to_screen2(model.vert(f, 0), width, height);
+    Point b = to_screen2(model.vert(f, 1), width, height);
+    Point c = to_screen2(model.vert(f, 2), width, height);
 
     triangle(a, b, c, frame, random_color());
   }
@@ -72,7 +84,9 @@ void draw_lit(const std::string& model_path, const std::string& out_path) {
 
   const int width = 800;
   const int height = 800;
-  Image frame(width, height, cBlack);
+
+  Renderer renderer(width, height, cBlack);
+  renderer.clear(cBlack);
 
   const Vec3 light{0, 0, 1};
 
@@ -92,15 +106,23 @@ void draw_lit(const std::string& model_path, const std::string& out_path) {
     auto gray = static_cast<std::uint8_t>(255 * intensity);
     Color color{gray, gray, gray, 255};    
     
-    Point a = to_screen(model.vert(f, 0), width, height);
-    Point b = to_screen(model.vert(f, 1), width, height);
-    Point c = to_screen(model.vert(f, 2), width, height);
+    Point a = to_screen3(model.vert(f, 0), width, height);
+    Point b = to_screen3(model.vert(f, 1), width, height);
+    Point c = to_screen3(model.vert(f, 2), width, height);
 
-    triangle(a, b, c, frame, color);
+    if (signed_area2(to_point(a), to_point(b), to_point(c)) <= 0) {
+      continue;
+    }
+
+    renderer.triangle(a, b, c, color);
   }
 
-  if (!frame.write_tga(out_path)) {
+  if (!renderer.save(out_path)) {
     throw std::runtime_error("Cannot write " + out_path);
+  }
+
+  if (!renderer.save_depth("../depth.tga")) {
+    throw std::runtime_error("Cannot write ../depth.tga");
   }
   std::cout << "Saved " << out_path << "\n";
 }

@@ -60,6 +60,11 @@ struct Point {
   bool operator==(const Point& other) const = default;
 };
 
+inline double signed_area2(Point a, Point b, Point c) {
+  return static_cast<double>(b.x - a.x) * (c.y - a.y) -
+         static_cast<double>(b.y - a.y) * (c.x - a.x);
+}
+
 inline std::ostream& operator<<(std::ostream& os, const Point& p) {
   return os << '(' << p.x << ", " << p.y << ')';
 }

@@ -4,15 +4,6 @@
 #include <algorithm>
 #include <cmath>
 
-namespace {
-
-double signed_area2(Point a, Point b, Point c) {
-  return static_cast<double>(b.x - a.x) * (c.y - a.y) -
-         static_cast<double>(b.y - a.y) * (c.x - a.x);
-}
-
-}  
-
 void triangle(Point a, Point b, Point c, Image& img, Color color) {
   const double total_area = signed_area2(a, b, c);
 
