@@ -25,7 +25,7 @@ inline constexpr Color cYellow = {255, 255, 0, 255};
 inline constexpr Color cCyan = {0, 255, 255, 255};
 inline constexpr Color cTransparent = {0, 0, 0, 0};
 
-Color random_color(std::uint8_t a = 255) {
+inline Color random_color(std::uint8_t a = 255) {
   std::random_device rd;
   std::mt19937 gen(rd());
   std::uniform_int_distribution<int> distrib(0, 255);

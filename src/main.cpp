@@ -57,10 +57,15 @@ void draw_flat(const std::string& model_path, const std::string& out_path) {
     Point b = to_screen(model.vert(f, 1), width, height);
     Point c = to_screen(model.vert(f, 2), width, height);
 
-    draw_triangle(frame, a, b, c, random_color());
+    triangle(a, b, c, frame, random_color());
   }
 
+  if (!frame.write_tga(out_path)) {
+    throw std::runtime_error("Cannot write " + out_path);
+  }
+  std::cout << "Saved " << out_path << "\n";
 }
+
 } 
 
 int main(int argc, char** argv) {
@@ -68,6 +73,13 @@ int main(int argc, char** argv) {
 
   try {
     draw_wireframe(model_path, "../wire.tga");
+  } catch (const std::runtime_error& e) {
+    std::cerr << e.what() << "\n";
+    return 1;
+  }
+
+  try {
+    draw_flat(model_path, "../wire_random_color.tga");
   } catch (const std::runtime_error& e) {
     std::cerr << e.what() << "\n";
     return 1;
