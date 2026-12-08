@@ -9,31 +9,13 @@
 
 namespace {
 
-int g_failed = 0; 
-
-void check(bool ok, const std::string& what) {
-  std::cout << (ok ? "[OK]   " : "[FAIL] ") << what << "\n";
-  if (!ok) {
-    ++g_failed;
-  }
-}
-
-// Квадрат size x size, corner — левый нижний угол
-void fill_square(Image& img, Point corner, int size, Color c) {
-  for (int y = corner.y; y < corner.y + size; ++y) {
-    for (int x = corner.x; x < corner.x + size; ++x) {
-      img.set(x, y, c);
-    }
-  }
-}
-
 void draw_triangle(Image& img, Point a, Point b, Point c, Color color) {
   line(a, b, img, color);
   line(b, c, img, color);
   line(c, a, img, color);
 }
 
-Point to_screen(const Vec3& v, int width, int height) {                 // Пиксель не может быть на границе экрана
+Point to_screen(const Vec3& v, int width, int height) {                 
   int x_screen = static_cast<int>((v.x + 1) * (width - 1) / 2 + 0.5);
   int y_screen = static_cast<int>((v.y + 1) * (height - 1) / 2 + 0.5);
   return {x_screen, y_screen};
