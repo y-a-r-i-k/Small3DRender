@@ -5,6 +5,7 @@
 #include <iosfwd>
 #include <string>
 #include <vector>
+#include <random>
 
 struct Color {
   std::uint8_t r = 0;
@@ -23,6 +24,18 @@ inline constexpr Color cGreen = {0, 255, 0, 255};
 inline constexpr Color cYellow = {255, 255, 0, 255};
 inline constexpr Color cCyan = {0, 255, 255, 255};
 inline constexpr Color cTransparent = {0, 0, 0, 0};
+
+Color random_color(std::uint_8 a = 255) {
+  std::random_device rd;
+  std::mt19937 gen(rd());
+  std::uniform_int_distribution<int> distrib(0, 255);
+
+  int r = distrib(gen);
+  int g = distrib(gen);
+  int b = distrib(gen);
+
+  return {r, g, b, a};
+}
 
 std::ostream& operator<<(std::ostream& os, const Color& c);
 
