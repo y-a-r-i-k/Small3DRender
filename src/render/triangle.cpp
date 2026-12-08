@@ -1,4 +1,5 @@
 #include "line.h"
+#include "triangle.h"
 
 #include <algorithm>
 #include <cmath>
@@ -13,7 +14,7 @@ double signed_area2(Point a, Point b, Point c) {
 }  
 
 void triangle(Point a, Point b, Point c, Image& img, Color color) {
-  const double total_area = signed_area(a, b, c);
+  const double total_area = signed_area2(a, b, c);
 
   if (std::abs(total_area) <= ESP){
     return;
@@ -34,7 +35,7 @@ void triangle(Point a, Point b, Point c, Image& img, Color color) {
       int delta = signed_area2(a, b, p) / total_area;
 
       if (alpha >= 0 && betta >= 0 && delta >= 0) {
-        img.set(x, y, color)
+        img.set(x, y, color);
       }
     }
   }

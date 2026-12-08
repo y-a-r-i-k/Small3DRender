@@ -58,8 +58,9 @@ void draw_flat(const std::string& model_path, const std::string& out_path) {
     Point c = to_screen(model.vert(f, 2), width, height);
 
     draw_triangle(frame, a, b, c, random_color());
-}
+  }
 
+}
 } 
 
 int main(int argc, char** argv) {
