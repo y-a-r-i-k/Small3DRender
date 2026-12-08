@@ -66,6 +66,45 @@ void draw_flat(const std::string& model_path, const std::string& out_path) {
   std::cout << "Saved " << out_path << "\n";
 }
 
+void draw_lit(const std::string& model_path, const std::string& out_path) {
+  Model model(model_path);
+  std::cout << "Model: " << model.nverts() << " vertices, " << model.nfaces() << " faces\n";
+
+  const int width = 800;
+  const int height = 800;
+  Image frame(width, height, cBlack);
+
+  const Vec3 light{0, 0, 1};
+
+  for (int f = 0; f < model.nfaces(); ++f) {
+    Vec3 v0 = model.vert(f, 0);
+    Vec3 v1 = model.vert(f, 1);
+    Vec3 v2 = model.vert(f, 2);
+
+    Vec3 n = normalized(cross(v1 - v0, v2 - v0));
+
+    double intensity = dot(n, light);
+
+    if (intensity <= 0) {
+      continue;
+    }
+
+    auto gray = static_cast<std::uint8_t>(255 * intensity);
+    Color color{gray, gray, gray, 255};    
+    
+    Point a = to_screen(model.vert(f, 0), width, height);
+    Point b = to_screen(model.vert(f, 1), width, height);
+    Point c = to_screen(model.vert(f, 2), width, height);
+
+    triangle(a, b, c, frame, color);
+  }
+
+  if (!frame.write_tga(out_path)) {
+    throw std::runtime_error("Cannot write " + out_path);
+  }
+  std::cout << "Saved " << out_path << "\n";
+}
+
 } 
 
 int main(int argc, char** argv) {
@@ -80,6 +119,13 @@ int main(int argc, char** argv) {
 
   try {
     draw_flat(model_path, "../wire_random_color.tga");
+  } catch (const std::runtime_error& e) {
+    std::cerr << e.what() << "\n";
+    return 1;
+  }
+
+  try {
+    draw_lit(model_path, "../wire_gray.tga");
   } catch (const std::runtime_error& e) {
     std::cerr << e.what() << "\n";
     return 1;

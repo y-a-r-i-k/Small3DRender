@@ -30,9 +30,9 @@ void triangle(Point a, Point b, Point c, Image& img, Color color) {
     for (int x = xmin; x <= xmax; ++x) {
       Point p(x, y);
 
-      int alpha = signed_area2(p, b, c) / total_area;
-      int betta = signed_area2(a, p, c) / total_area;
-      int delta = signed_area2(a, b, p) / total_area;
+      double alpha = signed_area2(p, b, c) / total_area;
+      double betta = signed_area2(a, p, c) / total_area;
+      double delta = signed_area2(a, b, p) / total_area;
 
       if (alpha >= 0 && betta >= 0 && delta >= 0) {
         img.set(x, y, color);
