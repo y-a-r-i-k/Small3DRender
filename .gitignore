@@ -1,5 +1,6 @@
 *.tga
 !assets/**/*.tga
+!samples/**/*.tga
 
 .vscode
 build/*
