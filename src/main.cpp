@@ -85,7 +85,7 @@ void draw_lit(const std::string& model_path, const std::string& out_path) {
   const int width = 800;
   const int height = 800;
 
-  Renderer renderer(width, height, cBlack);
+  Renderer renderer(width, height);
   renderer.clear(cBlack);
 
   const Vec3 light{0, 0, 1};
@@ -106,9 +106,9 @@ void draw_lit(const std::string& model_path, const std::string& out_path) {
     auto gray = static_cast<std::uint8_t>(255 * intensity);
     Color color{gray, gray, gray, 255};    
     
-    Point a = to_screen3(model.vert(f, 0), width, height);
-    Point b = to_screen3(model.vert(f, 1), width, height);
-    Point c = to_screen3(model.vert(f, 2), width, height);
+    Vec3 a = to_screen3(v0, width, height);
+    Vec3 b = to_screen3(v1, width, height);
+    Vec3 c = to_screen3(v2, width, height);
 
     if (signed_area2(to_point(a), to_point(b), to_point(c)) <= 0) {
       continue;
